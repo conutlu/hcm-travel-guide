@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌿 胡志明放松版五日行 · 可爱攻略</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --deep-blue: #0B1D3A;
+    --navy: #132B50;
+    --mid-blue: #1B3A6B;
+    --accent-blue: #3B82F6;
+    --light-blue: #60A5FA;
+    --sky: #93C5FD;
+    --baby-blue: #DBEAFE;
+    --pink: #F472B6;
+    --pink-light: #FBCFE8;
+    --yellow: #FBBF24;
+    --yellow-light: #FEF3C7;
+    --mint: #34D399;
+    --mint-light: #A7F3D0;
+    --orange: #FB923C;
+    --purple: #A78BFA;
+    --coral: #FB7185;
+    --white: #FFFFFF;
+    --card-bg: rgba(255,255,255,0.06);
+    --card-border: rgba(255,255,255,0.1);
+    --text: #E2E8F0;
+    --text-dim: #94A3B8;
+    --glass: rgba(255,255,255,0.08);
+    --radius: 20px;
+  }
+
+  body {
+    font-family: 'Nunito', -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--deep-blue);
+    color: var(--text);
+    line-height: 1.8;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ====== 星空背景粒子 ====== */
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    width: 3px; height: 3px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--dur) ease-in-out infinite alternate;
+    opacity: 0;
+  }
+  @keyframes twinkle {
+    0% { opacity: 0.1; transform: scale(0.8); }
+    100% { opacity: var(--max-op); transform: scale(1.2); }
+  }
+
+  /* ====== 浮动装饰 ====== */
+  .floaters {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .floater {
+    position: absolute;
+    font-size: 2em;
+    animation: floatUp var(--dur) ease-in-out infinite;
+    opacity: 0.15;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.15; }
+    50% { transform: translateY(-40px) rotate(15deg); opacity: 0.25; }
+    100% { transform: translateY(0) rotate(0deg); opacity: 0.15; }
+  }
+
+  /* ====== 通用容器 ====== */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ====== Hero ====== */
+  .hero {
+    position: relative;
+    padding: 100px 24px 70px;
+    text-align: center;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(59,130,246,0.25) 0%, transparent 70%);
+    z-index: -1;
+  }
+  .hero-icon {
+    font-size: 5em;
+    animation: bounce 2s ease-in-out infinite;
+    display: inline-block;
+    filter: drop-shadow(0 0 20px rgba(59,130,246,0.5));
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  .hero h1 {
+    font-size: 2.8em;
+    font-weight: 800;
+    margin: 16px 0;
+    background: linear-gradient(135deg, var(--sky), var(--pink), var(--yellow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 4s ease infinite;
+    background-size: 200% 200%;
+  }
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .hero .subtitle {
+    font-size: 1.15em;
+    color: var(--text-dim);
+    margin-bottom: 28px;
+  }
+  .hero .tags {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .hero .tag {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 0.9em;
+    border: 1px solid var(--card-border);
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .hero .tag:hover {
+    background: rgba(59,130,246,0.2);
+    border-color: var(--accent-blue);
+    transform: translateY(-3px);
+  }
+
+  /* ====== 导航栏 ====== */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(11,29,58,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--card-border);
+    padding: 0 20px;
+    transition: all 0.3s;
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 12px 0;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex-shrink: 0;
+    background: var(--glass);
+    border: 1px solid var(--card-border);
+    color: var(--text-dim);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 0.85em;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--accent-blue);
+    color: white;
+    border-color: var(--accent-blue);
+    transform: scale(1.05);
+  }
+
+  /* ====== 信息卡片 ====== */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin: -30px 0 40px;
+    position: relative;
+    z-index: 2;
+  }
+  .info-card {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 22px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+  }
+  .info-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .info-card.hotel::before { background: linear-gradient(90deg, var(--mint), var(--sky)); }
+  .info-card.flight::before { background: linear-gradient(90deg, var(--accent-blue), var(--purple)); }
+  .info-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(59,130,246,0.15);
+    border-color: rgba(59,130,246,0.3);
+  }
+  .info-card h3 {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--sky);
+  }
+  .info-card p { font-size: 0.92em; color: var(--text-dim); }
+  .info-card a {
+    color: var(--light-blue);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+  }
+  .info-card a:hover { color: var(--pink); }
+
+  /* ====== Section 标题 ====== */
+  section { margin-bottom: 56px; }
+  h2.section-title {
+    font-size: 1.8em;
+    font-weight: 800;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 16px;
+    border-left: 5px solid var(--accent-blue);
+    color: var(--white);
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: all 0.6s ease;
+  }
+  h2.section-title.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* ====== 行程速览 ====== */
+  .overview-table {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .overview-row {
+    display: grid;
+    grid-template-columns: 80px 110px 1fr 2fr;
+    align-items: center;
+    padding: 16px 20px;
+    gap: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: all 0.3s;
+  }
+  .overview-row:last-child { border-bottom: none; }
+  .overview-row:hover { background: rgba(59,130,246,0.08); }
+  .overview-row.header {
+    background: linear-gradient(90deg, rgba(59,130,246,0.15), rgba(167,139,250,0.15));
+    font-weight: 700;
+    color: var(--sky);
+  }
+  .day-badge {
+    display: inline-block;
+    background: var(--accent-blue);
+    color: white;
+    border-radius: 12px;
+    padding: 6px 12px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.85em;
+    white-space: nowrap;
+  }
+  .day-badge.d2 { background: var(--orange); }
+  .day-badge.d3 { background: var(--mint); }
+  .day-badge.d4 { background: var(--purple); }
+  .day-badge.d5 { background: var(--pink); }
+
+  /* ====== Day 卡片 ====== */
+  .day-card {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 32px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .day-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .day-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--sky));
+  }
+  .day-card.d2::before { background: linear-gradient(90deg, var(--orange), var(--yellow)); }
+  .day-card.d3::before { background: linear-gradient(90deg, var(--mint), var(--sky)); }
+  .day-card.d4::before { background: linear-gradient(90deg, var(--purple), var(--pink)); }
+  .day-card.d5::before { background: linear-gradient(90deg, var(--pink), var(--coral)); }
+
+  .day-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .day-header h3 {
+    font-size: 1.6em;
+    font-weight: 800;
+    color: var(--white);
+  }
+  .day-date {
+    background: rgba(251,191,36,0.15);
+    color: var(--yellow);
+    padding: 4px 14px;
+    border-radius: 14px;
+    font-size: 0.85em;
+    font-weight: 700;
+    border: 1px solid rgba(251,191,36,0.2);
+  }
+  .day-theme {
+    color: var(--text-dim);
+    font-style: italic;
+    margin-bottom: 22px;
+    padding: 10px 14px;
+    background: rgba(59,130,246,0.06);
+    border-left: 3px solid var(--accent-blue);
+    border-radius: 0 10px 10px 0;
+    font-size: 0.95em;
+  }
+
+  /* ====== 时间线 ====== */
+  .timeline {
+    position: relative;
+    padding-left: 36px;
+    margin-top: 20px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--accent-blue), var(--purple), var(--pink));
+    border-radius: 2px;
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 14px;
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .timeline-item:hover {
+    transform: translateX(6px);
+    background: rgba(59,130,246,0.08);
+    border-color: rgba(59,130,246,0.2);
+    box-shadow: 0 4px 20px rgba(59,130,246,0.1);
+  }
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -30px;
+    top: 20px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--deep-blue);
+    border: 3px solid var(--accent-blue);
+    z-index: 2;
+    transition: all 0.3s;
+  }
+  .timeline-item:hover::before {
+    background: var(--accent-blue);
+    box-shadow: 0 0 12px var(--accent-blue);
+  }
+  .timeline-time {
+    display: inline-block;
+    background: var(--accent-blue);
+    color: white;
+    padding: 2px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.82em;
+    margin-right: 8px;
+  }
+  .d2 .timeline-item::before { border-color: var(--orange); }
+  .d2 .timeline-item:hover::before { background: var(--orange); box-shadow: 0 0 12px var(--orange); }
+  .d2 .timeline-time { background: var(--orange); }
+  .d3 .timeline-item::before { border-color: var(--mint); }
+  .d3 .timeline-item:hover::before { background: var(--mint); box-shadow: 0 0 12px var(--mint); }
+  .d3 .timeline-time { background: var(--mint); color: var(--deep-blue); }
+  .d4 .timeline-item::before { border-color: var(--purple); }
+  .d4 .timeline-item:hover::before { background: var(--purple); box-shadow: 0 0 12px var(--purple); }
+  .d4 .timeline-time { background: var(--purple); }
+  .d5 .timeline-item::before { border-color: var(--pink); }
+  .d5 .timeline-item:hover::before { background: var(--pink); box-shadow: 0 0 12px var(--pink); }
+  .d5 .timeline-time { background: var(--pink); }
+
+  .timeline-activity { font-weight: 700; color: var(--white); }
+  .timeline-detail {
+    font-size: 0.86em;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  /* ====== 提醒框 ====== */
+  .tips {
+    background: rgba(251,191,36,0.08);
+    border: 1px solid rgba(251,191,36,0.15);
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin-top: 22px;
+    border-left: 5px solid var(--yellow);
+  }
+  .tips h4 {
+    color: var(--yellow);
+    margin-bottom: 10px;
+    font-size: 1.05em;
+  }
+  .tips ul { list-style: none; padding: 0; }
+  .tips li {
+    padding: 5px 0 5px 28px;
+    position: relative;
+    font-size: 0.9em;
+    color: var(--text-dim);
+  }
+  .tips li::before {
+    content: "💡";
+    position: absolute;
+    left: 0;
+  }
+
+  /* ====== TODO 清单 ====== */
+  .todo-section {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .todo-group { margin-bottom: 22px; }
+  .todo-group h3 {
+    color: var(--sky);
+    font-size: 1.15em;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .todo-list { list-style: none; padding: 0; }
+  .todo-list li {
+    padding: 10px 14px 10px 40px;
+    margin-bottom: 6px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px;
+    position: relative;
+    font-size: 0.92em;
+    transition: all 0.3s;
+    cursor: pointer;
+    user-select: none;
+  }
+  .todo-list li:hover {
+    background: rgba(59,130,246,0.08);
+    border-color: rgba(59,130,246,0.15);
+  }
+  .todo-list li::before {
+    content: "○";
+    position: absolute;
+    left: 14px;
+    top: 10px;
+    color: var(--accent-blue);
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: all 0.3s;
+  }
+  .todo-list li.done {
+    background: rgba(52,211,153,0.08);
+    border-color: rgba(52,211,153,0.15);
+    text-decoration: line-through;
+    color: var(--text-dim);
+  }
+  .todo-list li.done::before {
+    content: "●";
+    color: var(--mint);
+  }
+
+  /* ====== 速查卡片 ====== */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  .quick-card {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 22px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+  }
+  .quick-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    border-color: rgba(59,130,246,0.3);
+  }
+  .quick-card .emoji {
+    font-size: 2.2em;
+    margin-bottom: 8px;
+    display: inline-block;
+    transition: transform 0.3s;
+  }
+  .quick-card:hover .emoji {
+    transform: scale(1.2) rotate(-10deg);
+  }
+  .quick-card h4 {
+    font-size: 1.15em;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+  .quick-card .addr {
+    font-size: 0.85em;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+  .quick-card .meta {
+    font-size: 0.85em;
+    margin: 4px 0;
+    color: var(--text-dim);
+  }
+  .quick-card .price {
+    display: inline-block;
+    background: rgba(251,191,36,0.12);
+    color: var(--yellow);
+    padding: 3px 12px;
+    border-radius: 10px;
+    font-size: 0.82em;
+    font-weight: 700;
+    margin-right: 6px;
+    border: 1px solid rgba(251,191,36,0.2);
+  }
+  .quick-card .badge {
+    display: inline-block;
+    background: rgba(244,114,182,0.12);
+    color: var(--pink);
+    padding: 3px 12px;
+    border-radius: 10px;
+    font-size: 0.8em;
+    font-weight: 700;
+    border: 1px solid rgba(244,114,182,0.2);
+  }
+  .quick-card .must {
+    background: rgba(59,130,246,0.06);
+    padding: 8px 12px;
+    border-radius: 10px;
+    margin-top: 10px;
+    font-size: 0.88em;
+    border-left: 3px solid var(--accent-blue);
+    color: var(--text);
+  }
+  .quick-card.food { border-top: 4px solid var(--coral); }
+  .quick-card.coffee { border-top: 4px solid var(--orange); }
+  .quick-card.bar { border-top: 4px solid var(--purple); }
+  .quick-card.spa { border-top: 4px solid var(--mint); }
+  .quick-card a.map-link {
+    display: inline-block;
+    color: var(--light-blue);
+    text-decoration: none;
+    font-size: 0.85em;
+    margin-top: 8px;
+    font-weight: 700;
+    transition: all 0.3s;
+  }
+  .quick-card a.map-link:hover { color: var(--pink); text-decoration: underline; }
+
+  /* ====== 预算表 ====== */
+  .budget-table {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .budget-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 2fr;
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    align-items: center;
+    font-size: 0.92em;
+    transition: background 0.3s;
+  }
+  .budget-row:hover { background: rgba(59,130,246,0.05); }
+  .budget-row.header {
+    background: linear-gradient(90deg, rgba(59,130,246,0.12), rgba(167,139,250,0.12));
+    font-weight: 700;
+    color: var(--sky);
+  }
+  .budget-row.total {
+    background: linear-gradient(90deg, rgba(251,191,36,0.12), rgba(251,146,60,0.12));
+    font-weight: 700;
+    font-size: 1.05em;
+    color: var(--yellow);
+  }
+
+  /* ====== 节假日 ====== */
+  .holiday-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+  }
+  .holiday-card {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    padding: 18px;
+    border-radius: 16px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .holiday-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+  .holiday-card.red { border-top: 4px solid var(--coral); }
+  .holiday-card.yellow { border-top: 4px solid var(--yellow); }
+  .holiday-card.green { border-top: 4px solid var(--mint); }
+  .holiday-card .date {
+    font-size: 1.4em;
+    font-weight: 800;
+    color: var(--sky);
+  }
+  .holiday-card .week {
+    font-size: 0.85em;
+    color: var(--text-dim);
+  }
+  .holiday-card .name { margin: 6px 0; font-weight: 700; color: var(--white); }
+  .holiday-card .effect { font-size: 0.85em; color: var(--text-dim); }
+
+  /* ====== 紧急信息 ====== */
+  .emergency {
+    background: rgba(251,113,133,0.08);
+    border: 1px solid rgba(251,113,133,0.15);
+    border-radius: var(--radius);
+    padding: 26px;
+    border-left: 6px solid var(--coral);
+  }
+  .emergency h3 {
+    color: var(--coral);
+    margin-bottom: 14px;
+    font-size: 1.2em;
+  }
+  .emergency-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .emergency-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 0.9em;
+    transition: all 0.3s;
+  }
+  .emergency-item:hover {
+    background: rgba(251,113,133,0.08);
+  }
+  .emergency-item .label { font-weight: 700; color: var(--coral); margin-bottom: 2px; }
+
+  /* ====== 支付卡片 ====== */
+  .pay-card {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 22px;
+    transition: all 0.3s;
+  }
+  .pay-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+  .pay-card .emoji { font-size: 2em; margin-bottom: 8px; }
+  .pay-card h4 { color: var(--white); margin-bottom: 8px; }
+  .pay-card p { font-size: 0.9em; color: var(--text-dim); }
+
+  /* ====== 回顶按钮 ====== */
+  .to-top {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-blue), var(--purple));
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1.4em;
+    box-shadow: 0 8px 24px rgba(59,130,246,0.4);
+    transition: all 0.3s;
+    z-index: 100;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .to-top.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .to-top:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 12px 32px rgba(59,130,246,0.5);
+  }
+
+  /* ====== 进度条 ====== */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--pink), var(--yellow));
+    z-index: 999;
+    transition: width 0.1s;
+    border-radius: 0 2px 2px 0;
+  }
+
+  /* ====== Footer ====== */
+  footer {
+    text-align: center;
+    padding: 50px 20px 40px;
+    color: var(--text-dim);
+    position: relative;
+    z-index: 1;
+  }
+  footer .bon {
+    font-size: 1.4em;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--sky), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  footer .kawaii {
+    font-size: 3em;
+    display: inline-block;
+    animation: wiggle 1.5s ease-in-out infinite;
+    margin-bottom: 10px;
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+  }
+
+  /* ====== 折叠面板 ====== */
+  .collapse-header {
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+  }
+  .collapse-header .arrow {
+    transition: transform 0.3s;
+    font-size: 0.9em;
+    color: var(--text-dim);
+  }
+  .collapse-header.open .arrow {
+    transform: rotate(180deg);
+  }
+  .collapse-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .collapse-body.open {
+    max-height: 5000px;
+  }
+
+  /* ====== 响应式 ====== */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2em; }
+    .hero-icon { font-size: 3.5em; }
+    .overview-row {
+      grid-template-columns: 60px 1fr;
+      gap: 8px;
+    }
+    .overview-row .cell-3, .overview-row .cell-4 {
+      grid-column: 1 / -1;
+      font-size: 0.88em;
+    }
+    .budget-row {
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .day-card { padding: 20px; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ====== 工具提示 ====== */
+  .tooltip {
+    position: relative;
+  }
+  .tooltip::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%) translateY(5px);
+    background: var(--navy);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8em;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s;
+    border: 1px solid var(--card-border);
+  }
+  .tooltip:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- 阅读进度条 -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- 星空背景 -->
+<div class="stars" id="stars"></div>
+
+<!-- 浮动装饰 -->
+<div class="floaters" id="floaters"></div>
+
+<!-- ========== Hero ========== -->
+<div class="hero">
+  <div class="hero-icon">🌴</div>
+  <h1>胡志明市 · 放松版五天行程</h1>
+  <p class="subtitle">情侣2人 · 慢节奏 · 美食咖啡酒吧 · 4晚同一家酒店不搬行李 ✨</p>
+  <div class="tags">
+    <span class="tag">🗓 4/30 – 5/4</span>
+    <span class="tag">💰 人均 ¥3,080</span>
+    <span class="tag">🏨 Saigon Boutique</span>
+    <span class="tag">✈️ 南航 直飞</span>
+    <span class="tag">🌡 越南比北京慢1h</span>
+  </div>
+</div>
+
+<!-- ========== 导航栏 ========== -->
+<div class="nav-bar" id="navBar">
+  <div class="nav-inner">
+    <button class="nav-btn" onclick="scrollToSection('overview')">📋 速览</button>
+    <button class="nav-btn" onclick="scrollToSection('todo')">✅ TODO</button>
+    <button class="nav-btn" onclick="scrollToSection('day1')">Day 1</button>
+    <button class="nav-btn" onclick="scrollToSection('day2')">Day 2</button>
+    <button class="nav-btn" onclick="scrollToSection('day3')">Day 3</button>
+    <button class="nav-btn" onclick="scrollToSection('day4')">Day 4</button>
+    <button class="nav-btn" onclick="scrollToSection('day5')">Day 5</button>
+    <button class="nav-btn" onclick="scrollToSection('food')">🍜 餐厅</button>
+    <button class="nav-btn" onclick="scrollToSection('coffee')">☕ 咖啡</button>
+    <button class="nav-btn" onclick="scrollToSection('bar')">🍹 酒吧</button>
+    <button class="nav-btn" onclick="scrollToSection('spa')">💆 SPA</button>
+    <button class="nav-btn" onclick="scrollToSection('budget')">💰 预算</button>
+    <button class="nav-btn" onclick="scrollToSection('emergency')">🆘 应急</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ========== 基本信息 ========== -->
+  <div class="info-grid">
+    <div class="info-card hotel">
+      <h3>🏨 酒店</h3>
+      <p><strong style="color:var(--white)">西贡精品酒店</strong><br>280 Lê Thánh Tôn, Bến Thành, Q1</p>
+      <p style="margin-top:6px;">📝 第一区黄金地段，步行5分钟到滨城市场，旁边就是"日本街"</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=Saigon+Boutique+Hotel+280+Le+Thanh+Ton+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+    </div>
+    <div class="info-card flight">
+      <h3>✈️ 去程</h3>
+      <p><strong style="color:var(--white)">4/30 周四 · 南航 CZ8159</strong></p>
+      <p>🛫 08:50 广州白云 T2 → 🛬 10:40 胡志明新山一 T2</p>
+    </div>
+    <div class="info-card flight">
+      <h3>✈️ 返程</h3>
+      <p><strong style="color:var(--white)">5/4 周一 · 南航 CZ374</strong></p>
+      <p>🛫 15:50 胡志明新山一 T2 → 🛬 19:45 广州白云 T2</p>
+    </div>
+  </div>
+
+  <!-- ========== 行程速览 ========== -->
+  <section id="overview">
+    <h2 class="section-title">📋 行程速览</h2>
+    <div class="overview-table">
+      <div class="overview-row header">
+        <div>Day</div>
+        <div>日期/星期</div>
+        <div>主题</div>
+        <div class="cell-4">核心亮点</div>
+      </div>
+      <div class="overview-row">
+        <div><span class="day-badge">Day 1</span></div>
+        <div>4/30 周四</div>
+        <div class="cell-3">🛬 落地慢热</div>
+        <div class="cell-4">河粉 + Cafe Apartment + 阮惠大道 + STIR</div>
+      </div>
+      <div class="overview-row">
+        <div><span class="day-badge d2">Day 2</span></div>
+        <div>5/1 周五</div>
+        <div class="cell-3">📸 景点打卡</div>
+        <div class="cell-4">粉红教堂 + 邮政局 + 统一宫 + 滨城夜市 + Win 越式洗头</div>
+      </div>
+      <div class="overview-row">
+        <div><span class="day-badge d3">Day 3</span></div>
+        <div>5/2 周六</div>
+        <div class="cell-3">🛶 水乡文艺</div>
+        <div class="cell-4">Bình Quới 竹艇 + 周末自助餐 + Tân Định 教堂 + AMY 按摩</div>
+      </div>
+      <div class="overview-row">
+        <div><span class="day-badge d4">Day 4</span></div>
+        <div>5/3 周日</div>
+        <div class="cell-3">🌆 西贡河慢游</div>
+        <div class="cell-4">第二郡 + 日落快艇 + Summer + STIR 小酒吧</div>
+      </div>
+      <div class="overview-row">
+        <div><span class="day-badge d5">Day 5</span></div>
+        <div>5/4 周一</div>
+        <div class="cell-3">✈️ 轻度收尾</div>
+        <div class="cell-4">睡到自然醒 + 酒店早餐 + 打包行李 → 12:20 出发机场</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TODO ========== -->
+  <section id="todo">
+    <h2 class="section-title">✅ 出发前 TODO</h2>
+    <div class="todo-section">
+      <div class="todo-group">
+        <h3>🎫 证件</h3>
+        <ul class="todo-list">
+          <li>越南 e-Visa 电子签</li>
+          <li>打印电子签纸质版（入境要看）</li>
+          <li>检查护照有效期 > 6 个月</li>
+        </ul>
+      </div>
+      <div class="todo-group">
+        <h3>📱 电话卡（淘宝预购 Viettel）</h3>
+        <ul class="todo-list">
+          <li>淘宝搜"越南 Viettel 7天 无限流量"，两张，¥25~35/张</li>
+          <li>选 Viettel 运营商（军方背景，信号最好）</li>
+          <li>套餐推荐 ST15K：7天无限流量</li>
+          <li>📌 保留 iPhone 卡针（换卡要用）</li>
+          <li>📌 截图保存国内卡的重要短信</li>
+        </ul>
+      </div>
+      <div class="todo-group">
+        <h3>📲 必装 App</h3>
+        <ul class="todo-list">
+          <li>Grab（打车必装）→ 提前注册 + 绑 VISA</li>
+          <li>Google Maps</li>
+          <li>Google Translate（下载越南语离线包）</li>
+          <li>XE Currency（汇率换算）</li>
+          <li>Klook / KKday（快艇+景点预订）</li>
+          <li>Booking / Agoda（酒店备份）</li>
+        </ul>
+      </div>
+      <div class="todo-group">
+        <h3>💳 银行卡 & 现金</h3>
+        <ul class="todo-list">
+          <li>至少2张 VISA/Master 信用卡</li>
+          <li>致电发卡行开通境外消费/ATM取现/短信通知</li>
+          <li>带少量美元 $100~200 备用</li>
+          <li>带少量人民币 ¥500 现金</li>
+        </ul>
+      </div>
+      <div class="todo-group">
+        <h3>🧳 行李重点</h3>
+        <ul class="todo-list">
+          <li>防晒霜 SPF50+（越南5月紫外线极强）</li>
+          <li>薄长袖（空调很猛）</li>
+          <li>拖鞋 + 运动鞋</li>
+          <li>转换插头❌不用（兼容国标两脚扁插）</li>
+          <li>驱蚊液/花露水</li>
+          <li>胃药/止泻药/晕车药</li>
+          <li>充电宝（100Wh以下随身带）</li>
+          <li>护照复印件 × 2</li>
+        </ul>
+      </div>
+      <div class="todo-group">
+        <h3>📋 需预订</h3>
+        <ul class="todo-list">
+          <li>Day 4 日落快艇（Klook 搜 Saigon Speedboat，~¥200/人）</li>
+          <li>Day 3 Bình Quới 周六自助餐（+84 28 3899 4103）</li>
+          <li>STIR / Summer Experiment 周末晚场订位</li>
+          <li>Win Barbershop / AMY SPA 提前微信 LINE 预约</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Day 1 ========== -->
+  <section id="day1">
+    <h2 class="section-title">📅 Day 1 · 落地慢热</h2>
+    <div class="day-card">
+      <div class="day-header">
+        <h3>🛬 Day 1</h3>
+        <span class="day-date">4/30 周四</span>
+      </div>
+      <div class="day-theme">从机场到酒店，感受第一口越南的空气。⚠️ 今天是越南国庆日（南方解放日），市中心可能有庆祝活动和临时限行。</div>
+      <div class="collapse-header" onclick="toggleCollapse(this)">
+        <span style="color:var(--sky);font-weight:700;">📍 展开详细时间线</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="collapse-body">
+        <div class="timeline">
+          <div class="timeline-item"><span class="timeline-time">10:40</span><span class="timeline-activity">🛬 新山一 T2 落地</span><div class="timeline-detail">当地时间</div></div>
+          <div class="timeline-item"><span class="timeline-time">10:40–11:30</span><span class="timeline-activity">🛂 过关 + 取行李</span><div class="timeline-detail">高峰期 40~60 分钟</div></div>
+          <div class="timeline-item"><span class="timeline-time">11:30</span><span class="timeline-activity">📱 T2 到达层买电话卡备份</span><div class="timeline-detail">淘宝卡激活失败时，Viettel 柜台现买 ¥40~50</div></div>
+          <div class="timeline-item"><span class="timeline-time">11:30–12:00</span><span class="timeline-activity">🏧 T2 到达层 ATM 取 VND</span><div class="timeline-detail">选 HSBC/Shinhan，取 500 万 VND（~¥1400）</div></div>
+          <div class="timeline-item"><span class="timeline-time">12:00</span><span class="timeline-activity">🚕 Grab Car 到酒店</span><div class="timeline-detail">~30 分钟 / ~25 万 VND（¥70）</div></div>
+          <div class="timeline-item"><span class="timeline-time">12:30</span><span class="timeline-activity">🏨 酒店办入住</span><div class="timeline-detail">可能要等房，押金刷卡</div></div>
+          <div class="timeline-item"><span class="timeline-time">13:30</span><span class="timeline-activity">🍜 午餐：Phở Lệ 锦丽河粉</span><div class="timeline-detail">Grab 8 分钟 · 米其林必比登 · 南越河粉代表</div></div>
+          <div class="timeline-item"><span class="timeline-time">15:00</span><span class="timeline-activity">☕ Cafe Apartment 咖啡公寓</span><div class="timeline-detail">步行 10 分钟 · 5F Thinker & Dreamer 最推荐</div></div>
+          <div class="timeline-item"><span class="timeline-time">16:30</span><span class="timeline-activity">🚶 阮惠大道 → 市政厅 → 歌剧院</span><div class="timeline-detail">全程步行 · 法式殖民建筑拍照线</div></div>
+          <div class="timeline-item"><span class="timeline-time">18:30</span><span class="timeline-activity">🍽 晚餐：Bếp Mẹ Ỉn 胖妈厨房</span><div class="timeline-detail">Grab 10 分钟 · 椰香虾仁炒饭必点</div></div>
+          <div class="timeline-item"><span class="timeline-time">20:30</span><span class="timeline-activity">🍸 酒吧：STIR Modern Classic</span><div class="timeline-detail">步行 5 分钟 · 轻松喝一杯</div></div>
+          <div class="timeline-item"><span class="timeline-time">22:00</span><span class="timeline-activity">🏨 回酒店休息</span><div class="timeline-detail">第一天别太晚</div></div>
+        </div>
+      </div>
+      <div class="tips">
+        <h4>💡 Day 1 特别提醒</h4>
+        <ul>
+          <li>4/30 市中心可能限行，Grab 遇封路可就近下车步行</li>
+          <li>机场 ATM 够用就行，到市区金店换更划算</li>
+          <li>Phở Lệ 辣椒片不放进汤就不辣</li>
+          <li>Cafe Apartment 推荐爬楼梯，每层都有惊喜</li>
+          <li>STIR 是越南唯一 Asia's 50 Best，第一天不熬夜喝1~2杯就撤</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Day 2 ========== -->
+  <section id="day2">
+    <h2 class="section-title">📅 Day 2 · 景点打卡</h2>
+    <div class="day-card d2">
+      <div class="day-header">
+        <h3>📸 Day 2</h3>
+        <span class="day-date">5/1 周五 · 劳动节</span>
+      </div>
+      <div class="day-theme">一天拿下胡志明核心三大打卡点。⚠️ 国际劳动节景点爆满，务必早上 8:00 出门抢早光、抢空场。</div>
+      <div class="collapse-header" onclick="toggleCollapse(this)">
+        <span style="color:var(--orange);font-weight:700;">📍 展开详细时间线</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="collapse-body">
+        <div class="timeline">
+          <div class="timeline-item"><span class="timeline-time">08:00</span><span class="timeline-activity">🥐 早餐：Bánh Mì Huỳnh Hoa</span><div class="timeline-detail">步行5分钟 · 胡志明最火法棍 · 排队约15分钟</div></div>
+          <div class="timeline-item"><span class="timeline-time">08:45</span><span class="timeline-activity">🚕 Grab 到耶稳圣母大教堂</span><div class="timeline-detail">10分钟 / ~¥15</div></div>
+          <div class="timeline-item"><span class="timeline-time">09:00</span><span class="timeline-activity">💒 粉红教堂拍照</span><div class="timeline-detail">早光 + 游客还没到</div></div>
+          <div class="timeline-item"><span class="timeline-time">09:45</span><span class="timeline-activity">💌 西贡中央邮政局</span><div class="timeline-detail">步行2分钟 · 寄明信片到中国约¥4</div></div>
+          <div class="timeline-item"><span class="timeline-time">10:30</span><span class="timeline-activity">🏛 统一宫（南越总统府）</span><div class="timeline-detail">门票40,000 VND · 中文语音导览 · 参观1小时</div></div>
+          <div class="timeline-item"><span class="timeline-time">12:00</span><span class="timeline-activity">🥞 午餐：Bánh Xèo 46A</span><div class="timeline-detail">米其林推荐 · 人均¥50 · 越南煎饼天花板</div></div>
+          <div class="timeline-item"><span class="timeline-time">13:30</span><span class="timeline-activity">🏨 回酒店午休</span><div class="timeline-detail">躺1.5小时</div></div>
+          <div class="timeline-item"><span class="timeline-time">15:30</span><span class="timeline-activity">🍫 下午茶：Maison Marou 巧克力屋</span><div class="timeline-detail">步行8分钟 · 顺便买手信</div></div>
+          <div class="timeline-item"><span class="timeline-time">17:00</span><span class="timeline-activity">🛍 滨城市场扫手信</span><div class="timeline-detail">砍价开价30~50% · G7咖啡/腰果/椰子糖</div></div>
+          <div class="timeline-item"><span class="timeline-time">18:30</span><span class="timeline-activity">🍢 晚餐：滨城市场外围夜市</span><div class="timeline-detail">海鲜烧烤、春卷、甘蔗虾</div></div>
+          <div class="timeline-item"><span class="timeline-time">20:00</span><span class="timeline-activity">💆 Win Barbershop 越式洗头 90分钟</span><div class="timeline-detail">¥110~160 · 技师穿奥黛</div></div>
+          <div class="timeline-item"><span class="timeline-time">21:45</span><span class="timeline-activity">🏨 回酒店</span><div class="timeline-detail">把手信塞进行李箱</div></div>
+        </div>
+      </div>
+      <div class="tips">
+        <h4>💡 Day 2 特别提醒</h4>
+        <ul>
+          <li>5/1 统一宫、教堂免费开放但爆满，8:30前到是空场黄金时间</li>
+          <li>粉红教堂内部5/1可能关闭做弥撒，外观拍照没影响</li>
+          <li>Bánh Xèo 46A 用生菜+春卷纸+香草一起卷着吃</li>
+          <li>手信一次扫完，Day 5 早上不用再赶</li>
+          <li>Win Barbershop 提前微信或到店前2小时 LINE 联系</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Day 3 ========== -->
+  <section id="day3">
+    <h2 class="section-title">📅 Day 3 · 水乡文艺</h2>
+    <div class="day-card d3">
+      <div class="day-header">
+        <h3>🛶 Day 3</h3>
+        <span class="day-date">5/2 周六</span>
+      </div>
+      <div class="day-theme">上午 Bình Quới 奠盘村划竹艇 + 周末限定水上自助餐 + 下午 Tân Định 粉色教堂 + 精品咖啡 + 晚上 AMY 全身按摩。✨ 全村最越南的一天。</div>
+      <div class="collapse-header" onclick="toggleCollapse(this)">
+        <span style="color:var(--mint);font-weight:700;">📍 展开详细时间线</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="collapse-body">
+        <div class="timeline">
+          <div class="timeline-item"><span class="timeline-time">09:00</span><span class="timeline-activity">🛏 自然醒 · 酒店早餐或街边粉</span><div class="timeline-detail">人均¥15</div></div>
+          <div class="timeline-item"><span class="timeline-time">10:30</span><span class="timeline-activity">🚕 Grab 到 Bình Quới 奠盘村</span><div class="timeline-detail">20分钟 / ~¥20</div></div>
+          <div class="timeline-item"><span class="timeline-time">11:00</span><span class="timeline-activity">🛶 划传统竹艇穿椰林水道</span><div class="timeline-detail">¥30/人/30分钟 · 情侣船最佳</div></div>
+          <div class="timeline-item"><span class="timeline-time">12:00</span><span class="timeline-activity">🎋 游园 + 民俗表演 + 拍照</span><div class="timeline-detail">传统茅草屋、小桥流水</div></div>
+          <div class="timeline-item"><span class="timeline-time">12:30</span><span class="timeline-activity">🍽 Bình Quới 水上自助越南菜</span><div class="timeline-detail">周末限定！¥100/人 · 几十种小吃 · 民乐表演</div></div>
+          <div class="timeline-item"><span class="timeline-time">14:30</span><span class="timeline-activity">🚕 Grab 回酒店午休</span></div>
+          <div class="timeline-item"><span class="timeline-time">15:30</span><span class="timeline-activity">☕ Shin Heritage Coffee</span><div class="timeline-detail">步行10分钟 · 越南本土豆专家</div></div>
+          <div class="timeline-item"><span class="timeline-time">16:30</span><span class="timeline-activity">💒 Tân Định 糖果粉色教堂</span><div class="timeline-detail">Grab 5分钟 · 比耶稳小众、更出片</div></div>
+          <div class="timeline-item"><span class="timeline-time">18:00</span><span class="timeline-activity">🍽 晚餐：Cục Gạch Quán</span><div class="timeline-detail">法式老洋房 × 家常越南菜 · 人均¥120</div></div>
+          <div class="timeline-item"><span class="timeline-time">20:00</span><span class="timeline-activity">💆 AMY SPA 全身精油按摩 90分钟</span><div class="timeline-detail">¥130~180 · 可中文沟通</div></div>
+          <div class="timeline-item"><span class="timeline-time">22:00</span><span class="timeline-activity">🏨 回酒店</span><div class="timeline-detail">按摩后直接睡神仙觉</div></div>
+        </div>
+      </div>
+      <div class="tips">
+        <h4>💡 Day 3 特别提醒</h4>
+        <ul>
+          <li>Bình Quới 周末自助餐仅周六日11:00-14:00，建议提前订位</li>
+          <li>竹艇阳光下会很晒，戴帽子+墨镜</li>
+          <li>Tân Định 和耶稳不是同一个，这个更糖果色</li>
+          <li>Cục Gạch Quán 推荐砂锅茄子、椰汁南瓜汤（温和款）</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Day 4 ========== -->
+  <section id="day4">
+    <h2 class="section-title">📅 Day 4 · 西贡河慢游</h2>
+    <div class="day-card d4">
+      <div class="day-header">
+        <h3>🌆 Day 4</h3>
+        <span class="day-date">5/3 周日</span>
+      </div>
+      <div class="day-theme">整个行程最放松的一天，全是"坐着享受"的项目，没有景点压力。不做 SPA，纯喝酒不上头。</div>
+      <div class="collapse-header" onclick="toggleCollapse(this)">
+        <span style="color:var(--purple);font-weight:700;">📍 展开详细时间线</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="collapse-body">
+        <div class="timeline">
+          <div class="timeline-item"><span class="timeline-time">09:30</span><span class="timeline-activity">🛏 自然醒</span><div class="timeline-detail">前几天的回血日</div></div>
+          <div class="timeline-item"><span class="timeline-time">10:30</span><span class="timeline-activity">🚕 Grab 直接去第二郡 Thảo Điền</span><div class="timeline-detail">15分钟 / ~¥20</div></div>
+          <div class="timeline-item"><span class="timeline-time">11:00</span><span class="timeline-activity">🥐 早午餐：The Workshop Thảo Điền</span><div class="timeline-detail">本地精品咖啡鼻祖 · 人均¥70</div></div>
+          <div class="timeline-item"><span class="timeline-time">13:00</span><span class="timeline-activity">🍜 午餐：Quán Bụi Garden Thảo Điền</span><div class="timeline-detail">花园餐厅 · 越南融合菜 · 人均¥100</div></div>
+          <div class="timeline-item"><span class="timeline-time">14:30</span><span class="timeline-activity">☕ Okkio Caffè Thảo Điền</span><div class="timeline-detail">Ice Salted Coffee 必试</div></div>
+          <div class="timeline-item"><span class="timeline-time">16:00</span><span class="timeline-activity">🛍 Thảo Điền 小店 + Annam Gourmet</span><div class="timeline-detail">本土设计 + 进口超市</div></div>
+          <div class="timeline-item"><span class="timeline-time">17:00</span><span class="timeline-activity">🚕 Grab 回 Bến Bạch Đằng 码头</span><div class="timeline-detail">15分钟</div></div>
+          <div class="timeline-item"><span class="timeline-time">17:30</span><span class="timeline-activity">🚤 Saigon Speedboat 日落快艇</span><div class="timeline-detail">¥200/人 · 60~90分钟 · 拍日落神机位</div></div>
+          <div class="timeline-item"><span class="timeline-time">19:00</span><span class="timeline-activity">🍽 晚餐：Mắm Restaurant</span><div class="timeline-detail">码头步行5分钟 · 人均¥100</div></div>
+          <div class="timeline-item"><span class="timeline-time">20:30</span><span class="timeline-activity">🍸 酒吧1：Summer Experiment</span><div class="timeline-detail">椰子尼格罗尼必点</div></div>
+          <div class="timeline-item"><span class="timeline-time">22:00</span><span class="timeline-activity">🍸 酒吧2：STIR</span><div class="timeline-detail">越南特色 Nuoc Mia Highball · 结束送姜汤</div></div>
+          <div class="timeline-item"><span class="timeline-time">23:30</span><span class="timeline-activity">🏨 回酒店</span><div class="timeline-detail">两杯微醺走回家</div></div>
+        </div>
+      </div>
+      <div class="tips">
+        <h4>💡 Day 4 特别提醒</h4>
+        <ul>
+          <li>日落快艇提前 Klook 预订，5月日落约18:20，选17:30场</li>
+          <li>Summer Experiment 找路坑：居民楼3F，2F是CIQ别走错</li>
+          <li>酒量节奏：每家1杯，不贪多</li>
+          <li>今晚纯享受，SPA 已在 Day 2/3 做完</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Day 5 ========== -->
+  <section id="day5">
+    <h2 class="section-title">📅 Day 5 · 轻度收尾</h2>
+    <div class="day-card d5">
+      <div class="day-header">
+        <h3>✈️ Day 5</h3>
+        <span class="day-date">5/4 周一</span>
+      </div>
+      <div class="day-theme">睡到自然醒 → 酒店早餐 → 最后一杯越南咖啡 → 12:20 准时从酒店出发机场。⏰ 死线：12:40 前必须上 Grab。</div>
+      <div class="collapse-header" onclick="toggleCollapse(this)">
+        <span style="color:var(--pink);font-weight:700;">📍 展开详细时间线</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="collapse-body">
+        <div class="timeline">
+          <div class="timeline-item"><span class="timeline-time">09:30</span><span class="timeline-activity">🛏 自然醒</span><div class="timeline-detail">最后一觉</div></div>
+          <div class="timeline-item"><span class="timeline-time">10:00</span><span class="timeline-activity">🥐 酒店早餐 or 街边粉</span><div class="timeline-detail">慢慢吃</div></div>
+          <div class="timeline-item"><span class="timeline-time">11:00</span><span class="timeline-activity">☕ 附近咖啡馆坐坐</span><div class="timeline-detail">最后一杯越南咖啡</div></div>
+          <div class="timeline-item"><span class="timeline-time">11:45</span><span class="timeline-activity">🏨 回酒店打包行李</span><div class="timeline-detail">检查插座、保险箱、充电线</div></div>
+          <div class="timeline-item"><span class="timeline-time">12:00</span><span class="timeline-activity">🧳 退房</span><div class="timeline-detail">前台存行李</div></div>
+          <div class="timeline-item"><span class="timeline-time">12:20</span><span class="timeline-activity">🚕 Grab 叫车去机场</span><div class="timeline-detail">30~40分钟 / ~¥75</div></div>
+          <div class="timeline-item"><span class="timeline-time">12:50</span><span class="timeline-activity">✅ 到 T2 国际出发值机</span><div class="timeline-detail">南航柜台</div></div>
+          <div class="timeline-item"><span class="timeline-time">13:20</span><span class="timeline-activity">🛂 过安检 + 出境</span><div class="timeline-detail">高峰约30~40分钟</div></div>
+          <div class="timeline-item"><span class="timeline-time">15:50</span><span class="timeline-activity">✈️ CZ374 起飞</span></div>
+        </div>
+      </div>
+      <div class="tips">
+        <h4>💡 Day 5 特别提醒</h4>
+        <ul>
+          <li>5/4 是越南工作日，早晚高峰堵车，别磨蹭到12:40后</li>
+          <li>T2 是国际航站楼，别跑错到T1（国内）</li>
+          <li>VAT 退税：购物满200万VND可退85%税</li>
+          <li>Grab 失败兜底：门口打 Vinasun/Mai Linh 正规出租</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 餐厅速查 ========== -->
+  <section id="food">
+    <h2 class="section-title">🍜 餐厅速查卡</h2>
+    <div class="card-grid">
+      <div class="quick-card food">
+        <div class="emoji">🥇</div>
+        <h4>Phở Lệ 锦丽河粉</h4>
+        <div class="addr">📍 413 Nguyễn Trãi, Q5</div>
+        <div class="meta"><span class="price">人均 ¥25</span><span class="badge">米其林必比登</span></div>
+        <div class="meta">🕒 06:00 – 01:00</div>
+        <div class="must">🍜 必点：牛肉河粉 Phở Bò + 生牛片加料</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Pho+Le+413+Nguyen+Trai+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+      <div class="quick-card food">
+        <div class="emoji">🥖</div>
+        <h4>Bánh Mì Huỳnh Hoa</h4>
+        <div class="addr">📍 26 Lê Thị Riêng, Q1</div>
+        <div class="meta"><span class="price">人均 ¥20</span><span class="badge">网红法棍</span></div>
+        <div class="meta">🕒 06:00 – 22:00 · 🚶 步行5min</div>
+        <div class="must">🥖 招牌法棍（加五种肉的豪华版，1个够2人）</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Banh+Mi+Huynh+Hoa+26+Le+Thi+Rieng+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+      <div class="quick-card food">
+        <div class="emoji">🍤</div>
+        <h4>Bếp Mẹ Ỉn 胖妈厨房</h4>
+        <div class="addr">📍 136/7 Lê Thánh Tôn, Q1</div>
+        <div class="meta"><span class="price">人均 ¥80</span><span class="badge">米其林必比登</span></div>
+        <div class="meta">🕒 10:00 – 22:30</div>
+        <div class="must">🍽 椰香虾仁炒饭 / 甘蔗虾 / 越式春卷</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Bep+Me+In+Le+Thanh+Ton+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+      <div class="quick-card food">
+        <div class="emoji">🥞</div>
+        <h4>Bánh Xèo 46A</h4>
+        <div class="addr">📍 46A Đinh Công Tráng, Q1</div>
+        <div class="meta"><span class="price">人均 ¥50</span><span class="badge">米其林推荐</span></div>
+        <div class="meta">🕒 10:00 – 21:00</div>
+        <div class="must">🥞 经典越南煎饼 Bánh Xèo Tôm Thịt（虾+肉）</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Banh+Xeo+46A+Dinh+Cong+Trang+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+      <div class="quick-card food">
+        <div class="emoji">🏡</div>
+        <h4>Cục Gạch Quán</h4>
+        <div class="addr">📍 10 Đặng Tất, Q1</div>
+        <div class="meta"><span class="price">人均 ¥120</span><span class="badge">法式老洋房</span></div>
+        <div class="meta">🕒 10:00 – 23:00</div>
+        <div class="must">🍲 砂锅茄子 / 椰汁南瓜汤 / 炒空心菜</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Cuc+Gach+Quan+10+Dang+Tat+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+      <div class="quick-card food">
+        <div class="emoji">🌿</div>
+        <h4>Quán Bụi Garden Thảo Điền</h4>
+        <div class="addr">📍 55A Ngô Quang Huy, Q2</div>
+        <div class="meta"><span class="price">人均 ¥100</span><span class="badge">花园餐厅</span></div>
+        <div class="meta">🕒 08:00 – 23:00</div>
+        <div class="must">🥗 越式炒米线 / 椰子鸡汤 / 甘蔗虾</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Quan+Bui+Garden+Thao+Dien+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+      <div class="quick-card food">
+        <div class="emoji">🌊</div>
+        <h4>Mắm Restaurant</h4>
+        <div class="addr">📍 31 Tôn Thất Thiệp, Q1</div>
+        <div class="meta"><span class="price">人均 ¥100</span><span class="badge">河畔餐厅</span></div>
+        <div class="meta">🕒 11:00 – 22:00 · 🚶 步行8min</div>
+        <div class="must">🐟 越式鱼露烧肉 / 烤茄子 / 菠萝虾</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Mam+Restaurant+Ton+That+Thiep+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+      <div class="quick-card food">
+        <div class="emoji">🎋</div>
+        <h4>Bình Quới 水上自助</h4>
+        <div class="addr">📍 1147 Bình Quới, Bình Thạnh</div>
+        <div class="meta"><span class="price">人均 ¥100</span><span class="badge">周末限定</span></div>
+        <div class="meta">🕒 仅周六日 11:00 – 14:00</div>
+        <div class="must">🍱 几十种越南地方小吃 + 民乐表演</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Binh+Quoi+Tourist+Village+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+      <div class="quick-card food">
+        <div class="emoji">🍚</div>
+        <h4>Cơm Tấm Bụi（备选）</h4>
+        <div class="addr">📍 161 Trương Định, Q3</div>
+        <div class="meta"><span class="price">人均 ¥30</span><span class="badge">米其林推荐</span></div>
+        <div class="meta">🕒 10:00 – 21:00</div>
+        <div class="must">🍱 烤猪排碎米饭 + 煎蛋 + 鱼露</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Com+Tam+Bui+161+Truong+Dinh+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+      <div class="quick-card food">
+        <div class="emoji">🌷</div>
+        <h4>Secret Garden（备选）</h4>
+        <div class="addr">📍 158 Pasteur, Q1（5F）</div>
+        <div class="meta"><span class="price">人均 ¥100</span><span class="badge">屋顶花园</span></div>
+        <div class="meta">🕒 11:00 – 23:00</div>
+        <div class="must">🌿 越南家常菜 · 屋顶氛围感</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Secret+Garden+158+Pasteur+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+      <div class="quick-card food">
+        <div class="emoji">🍕</div>
+        <h4>Pizza 4P's Saigon Centre</h4>
+        <div class="addr">📍 65 Lê Lợi, Q1（商场3F）</div>
+        <div class="meta"><span class="price">人均 ¥100~150</span><span class="badge">换口味首选</span></div>
+        <div class="meta">🕒 10:00 – 22:00 · 🚶 步行9min</div>
+        <div class="must">🍕 Burrata 披萨 / 蟹肉意面</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Pizza+4Ps+Saigon+Centre+65+Le+Loi+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 咖啡馆 ========== -->
+  <section id="coffee">
+    <h2 class="section-title">☕ 咖啡馆速查卡</h2>
+    <div class="card-grid">
+      <div class="quick-card coffee">
+        <div class="emoji">🏢</div>
+        <h4>Cafe Apartment 咖啡公寓</h4>
+        <div class="addr">📍 42 Nguyễn Huệ, Q1</div>
+        <div class="meta"><span class="price">人均 ¥35</span><span class="badge">网红打卡</span></div>
+        <div class="meta">🕒 08:00 – 22:00 · 🚶 步行10min</div>
+        <div class="must">☕ 推荐 5F Thinker & Dreamer（窗边看阮惠大道）</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=The+Cafe+Apartment+42+Nguyen+Hue+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+      <div class="quick-card coffee">
+        <div class="emoji">🌱</div>
+        <h4>The Workshop Thảo Điền</h4>
+        <div class="addr">📍 70 Xuân Thủy, Q2</div>
+        <div class="meta"><span class="price">人均 ¥40~70</span><span class="badge">第三波鼻祖</span></div>
+        <div class="meta">🕒 08:00 – 22:00</div>
+        <div class="must">☕ 手冲耶加雪菲 / Ice Coconut Latte / Brunch</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=The+Workshop+Coffee+Thao+Dien+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+      <div class="quick-card coffee">
+        <div class="emoji">🧂</div>
+        <h4>Okkio Caffè Thảo Điền</h4>
+        <div class="addr">📍 25 Thảo Điền, Q2</div>
+        <div class="meta"><span class="price">人均 ¥25</span><span class="badge">越南网红</span></div>
+        <div class="meta">🕒 07:00 – 22:00</div>
+        <div class="must">☕ Ice Salted Coffee（盐咖啡）必试</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Okkio+Caffe+Thao+Dien+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+      <div class="quick-card coffee">
+        <div class="emoji">🌿</div>
+        <h4>Shin Heritage Coffee</h4>
+        <div class="addr">📍 13 Nguyễn Thiệp, Q1</div>
+        <div class="meta"><span class="price">人均 ¥35</span><span class="badge">本土精品</span></div>
+        <div class="meta">🕒 07:00 – 22:00 · 🚶 步行10min</div>
+        <div class="must">☕ 越南原产豆专家，豆子可买回国</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Shin+Heritage+Coffee+Nguyen+Thiep+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+      <div class="quick-card coffee">
+        <div class="emoji">🍫</div>
+        <h4>Maison Marou</h4>
+        <div class="addr">📍 167-169 Calmette, Q1</div>
+        <div class="meta"><span class="price">人均 ¥50</span><span class="badge">伴手礼首选</span></div>
+        <div class="meta">🕒 09:00 – 22:30 · 🚶 步行8min</div>
+        <div class="must">🍫 热巧克力 / 手工巧克力礼盒</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Maison+Marou+Calmette+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+      <div class="quick-card coffee">
+        <div class="emoji">🏭</div>
+        <h4>L'Usine Le Loi（备选）</h4>
+        <div class="addr">📍 151/5 Đồng Khởi, Q1</div>
+        <div class="meta"><span class="price">人均 ¥70</span><span class="badge">法式工业风</span></div>
+        <div class="meta">🕒 07:30 – 22:00 · 🚶 步行8min</div>
+        <div class="must">🥐 Brunch 套餐 / 越南椰奶咖啡</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=L+Usine+Le+Loi+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+      <div class="quick-card coffee">
+        <div class="emoji">🏛</div>
+        <h4>Park Hyatt 下午茶（仪式感）</h4>
+        <div class="addr">📍 2 Lam Sơn Sq, Q1</div>
+        <div class="meta"><span class="price">两人 ¥500</span><span class="badge">超预算选项</span></div>
+        <div class="meta">🕒 14:30 – 17:30 · 🚶 步行6min</div>
+        <div class="must">🍰 殖民风情 · 法式三层点心架</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Park+Hyatt+Saigon+Lam+Son+Square+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 酒吧 ========== -->
+  <section id="bar">
+    <h2 class="section-title">🍹 酒吧速查卡</h2>
+    <div class="card-grid">
+      <div class="quick-card bar">
+        <div class="emoji">⭐</div>
+        <h4>STIR Modern Classic</h4>
+        <div class="addr">📍 136 Lê Thánh Tôn, Q1（酒店同街）</div>
+        <div class="meta"><span class="price">¥80~100/杯</span><span class="badge">Asia's 50 Best</span></div>
+        <div class="meta">🕒 18:00 – 24:00 · 🚶 步行5min</div>
+        <div class="must">🍸 Nuoc Mia Highball（甘蔗汁海波）· 结束送姜汤</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=STIR+Modern+Classic+Cocktail+136+Le+Thanh+Ton+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+      <div class="quick-card bar">
+        <div class="emoji">🌟</div>
+        <h4>Summer Experiment</h4>
+        <div class="addr">📍 8A/8D2 Thái Văn Lung, Q1 · <strong>3F</strong></div>
+        <div class="meta"><span class="price">Happy Hour ¥40</span><span class="badge">50 Best 第77</span></div>
+        <div class="meta">🕒 18:00 – 01:00</div>
+        <div class="must">🍸 椰子尼格罗尼 · ⚠️2F的CIQ别走错</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Summer+Experiment+Thai+Van+Lung+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+      <div class="quick-card bar">
+        <div class="emoji">🌃</div>
+        <h4>Chill Sky Bar（备选）</h4>
+        <div class="addr">📍 AB Tower 26楼, Q1</div>
+        <div class="meta"><span class="price">¥100+/杯</span><span class="badge">360° 夜景</span></div>
+        <div class="meta">🕒 17:30 – 02:00 · 👗 Smart Casual</div>
+        <div class="must">🌆 DJ现场 · 拖鞋短裤不让进</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Chill+Sky+Bar+AB+Tower+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SPA ========== -->
+  <section id="spa">
+    <h2 class="section-title">💆 SPA 速查卡</h2>
+    <div class="card-grid">
+      <div class="quick-card spa">
+        <div class="emoji">💇</div>
+        <h4>Win Barbershop（Day 2 晚）</h4>
+        <div class="addr">📍 46 Lê Thị Riêng, Q1</div>
+        <div class="meta"><span class="price">¥110~160</span><span class="badge">Google 5.0</span></div>
+        <div class="meta">⏱ 90分钟 · 🚶 步行5min</div>
+        <div class="must">👘 皇家越式洗头 + 头肩按摩 · 技师穿奥黛 · 可微信预约</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Win+Barbershop+46+Le+Thi+Rieng+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+      <div class="quick-card spa">
+        <div class="emoji">💆</div>
+        <h4>AMY SPA（Day 3 晚）</h4>
+        <div class="addr">📍 110 Bùi Thị Xuân, Q1</div>
+        <div class="meta"><span class="price">¥130~180</span><span class="badge">可中文沟通</span></div>
+        <div class="meta">⏱ 90~120分钟 · 🚕 Grab 5min</div>
+        <div class="must">🧴 全身精油按摩 · 项目透明 · 不收小费 · 微信/LINE预约</div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=AMY+SPA+110+Bui+Thi+Xuan+Ho+Chi+Minh" target="_blank">🗺 打开地图 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 节假日 ========== -->
+  <section id="holiday">
+    <h2 class="section-title">🎉 节假日提醒</h2>
+    <div class="holiday-grid">
+      <div class="holiday-card red">
+        <div class="date">4/30</div>
+        <div class="week">周四</div>
+        <div class="name">南方解放日</div>
+        <div class="effect">🔴 市中心限行 · 景点爆满</div>
+      </div>
+      <div class="holiday-card red">
+        <div class="date">5/1</div>
+        <div class="week">周五</div>
+        <div class="name">国际劳动节</div>
+        <div class="effect">🔴 景点人山人海</div>
+      </div>
+      <div class="holiday-card yellow">
+        <div class="date">5/2</div>
+        <div class="week">周六</div>
+        <div class="name">连休</div>
+        <div class="effect">🟡 周末常规</div>
+      </div>
+      <div class="holiday-card yellow">
+        <div class="date">5/3</div>
+        <div class="week">周日</div>
+        <div class="name">周末</div>
+        <div class="effect">🟡 周末常规</div>
+      </div>
+      <div class="holiday-card green">
+        <div class="date">5/4</div>
+        <div class="week">周一</div>
+        <div class="name">假期后首日</div>
+        <div class="effect">🟢 正常 + 高峰</div>
+      </div>
+    </div>
+    <div class="tips" style="margin-top:20px;">
+      <h4>🚨 关键提醒</h4>
+      <ul>
+        <li>4/30 晚市中心有烟花秀（20:00-21:00 西贡河/阮惠大道），Cafe Apartment 或 Bitexco 能看到</li>
+        <li>5/1 景点免费但爆满，8:30 前到是空场黄金时间</li>
+        <li>4/30 下午~5/1 全天 Grab 加价 20~50%</li>
+        <li>酒吧、SPA、商场全部正常营业，Happy Hour 照常</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== 支付攻略 ========== -->
+  <section id="payment">
+    <h2 class="section-title">💳 支付与取现攻略</h2>
+    <div class="card-grid">
+      <div class="pay-card" style="border-top:4px solid var(--mint);">
+        <div class="emoji">✅</div>
+        <h4>能刷 VISA 的场景</h4>
+        <p>酒店 · 米其林餐厅 · 连锁餐厅 · 商场 · 机场 · 咖啡馆 · 酒吧 · SPA · Grab</p>
+      </div>
+      <div class="pay-card" style="border-top:4px solid var(--coral);">
+        <div class="emoji">❌</div>
+        <h4>必须现金的场景</h4>
+        <p>街边小吃 · 路边摊 · Ben Thanh 市场 · 小咖啡馆 · 夜市</p>
+      </div>
+      <div class="pay-card" style="border-top:4px solid var(--accent-blue);">
+        <div class="emoji">💱</div>
+        <h4>汇率速算</h4>
+        <p>1 RMB ≈ 3,500 VND<br>VND去掉3个0 ÷ 3.5 = RMB<br>100k VND → ¥28<br>500k VND → ¥140<br>1M VND → ¥285</p>
+      </div>
+      <div class="pay-card" style="border-top:4px solid var(--yellow);">
+        <div class="emoji">🏧</div>
+        <h4>ATM 推荐</h4>
+        <p>⭐⭐⭐⭐⭐ HSBC（5M上限）<br>⭐⭐⭐⭐ Citibank（8M上限）<br>⭐⭐⭐ TPBank / Shinhan<br>❌ Agribank / Vietinbank</p>
+      </div>
+    </div>
+    <div class="tips" style="margin-top:20px;">
+      <h4>⚠️ 防坑四件套</h4>
+      <ul>
+        <li>绿色小柜机 ATM 别用（手续费极高）</li>
+        <li>刷 VISA 选 VND 结算（选 CNY 会被 DCC 二次换汇坑3~5%）</li>
+        <li>Ben Thanh 市场砍价从开价 30~50% 起砍</li>
+        <li>换钱去金店（第一区 Hà Tôn Quyền 街，汇率比机场好5%）</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== 预算 ========== -->
+  <section id="budget">
+    <h2 class="section-title">💰 预算明细</h2>
+    <div class="budget-table">
+      <div class="budget-row header">
+        <div>项目</div>
+        <div>单价</div>
+        <div>次数</div>
+        <div>小计</div>
+        <div>备注</div>
+      </div>
+      <div class="budget-row"><div>住宿（2人分摊）</div><div>¥150/晚</div><div>4晚</div><div>¥600</div><div>精品酒店</div></div>
+      <div class="budget-row"><div>早餐</div><div>¥20</div><div>5天</div><div>¥100</div><div></div></div>
+      <div class="budget-row"><div>午餐</div><div>¥50</div><div>5天</div><div>¥250</div><div>含米其林</div></div>
+      <div class="budget-row"><div>晚餐</div><div>¥100</div><div>5天</div><div>¥500</div><div>米其林+家常</div></div>
+      <div class="budget-row"><div>咖啡/下午茶</div><div>¥40</div><div>5天</div><div>¥200</div><div></div></div>
+      <div class="budget-row"><div>酒吧</div><div>2杯</div><div>3次</div><div>¥300</div><div>Happy Hour + STIR</div></div>
+      <div class="budget-row"><div>SPA</div><div>Win+AMY</div><div>2次</div><div>¥260</div><div>洗头+全身</div></div>
+      <div class="budget-row"><div>日落快艇</div><div>¥200</div><div>1次</div><div>¥200</div><div></div></div>
+      <div class="budget-row"><div>景点门票</div><div>¥15</div><div>/</div><div>¥15</div><div>统一宫</div></div>
+      <div class="budget-row"><div>Grab 打车</div><div>¥40/天</div><div>5天</div><div>¥200</div><div></div></div>
+      <div class="budget-row"><div>手信购物</div><div>弹性</div><div>/</div><div>¥300</div><div></div></div>
+      <div class="budget-row"><div>机场 ↔ 酒店</div><div>¥70</div><div>2次</div><div>¥140</div><div></div></div>
+      <div class="budget-row total"><div>合计</div><div></div><div></div><div>¥3,080</div><div>人均 ¥616/天</div></div>
+    </div>
+    <p style="margin-top:14px;color:var(--text-dim);font-size:0.9em;">🎯 弹性区间 ¥2,800~3,500 · ⚠️ 机票另计（含往返 + 机建）</p>
+  </section>
+
+  <!-- ========== 紧急信息 ========== -->
+  <section id="emergency">
+    <h2 class="section-title">🆘 紧急信息</h2>
+    <div class="emergency">
+      <h3>📞 常用应急电话</h3>
+      <div class="emergency-grid">
+        <div class="emergency-item"><div class="label">越南报警</div>113</div>
+        <div class="emergency-item"><div class="label">越南医疗急救</div>115</div>
+        <div class="emergency-item"><div class="label">越南火警</div>114</div>
+        <div class="emergency-item"><div class="label">中国驻胡志明总领馆</div>+84 28 3829 2457</div>
+        <div class="emergency-item"><div class="label">中国领事保护 24h</div>+86 10 12308</div>
+        <div class="emergency-item"><div class="label">FV Hospital（中文）</div>+84 28 5411 3333</div>
+        <div class="emergency-item"><div class="label">Columbia Asia</div>+84 28 3823 8888</div>
+        <div class="emergency-item"><div class="label">VISA 全球紧急</div>+1 410 581 9994</div>
+        <div class="emergency-item"><div class="label">Mastercard 紧急</div>+1 636 722 7111</div>
+      </div>
+      <div class="tips" style="margin-top:20px;background:rgba(251,113,133,0.06);border-left-color:var(--coral);">
+        <h4>🎒 万一丢护照</h4>
+        <ul>
+          <li>立即报警，拿报警回执</li>
+          <li>联系中国驻胡志明总领馆</li>
+          <li>办理"旅行证"临时回国（约3~5天）</li>
+          <li>所以：护照随身带一份复印件</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="kawaii">✈️</div>
+  <div class="bon">🎒 Bon voyage! 玩得开心！</div>
+  <p style="margin-top:10px;">有新想法随时来改这份文档 · v2.0 可爱深蓝版 💙</p>
+</footer>
+
+<button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  // ====== 生成星空 ======
+  (function() {
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 120; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.setProperty('--dur', (2 + Math.random() * 4) + 's');
+      star.style.setProperty('--max-op', (0.3 + Math.random() * 0.7));
+      star.style.animationDelay = Math.random() * 4 + 's';
+      star.style.width = star.style.height = (1 + Math.random() * 3) + 'px';
+      starsEl.appendChild(star);
+    }
+  })();
+
+  // ====== 浮动 emoji ======
+  (function() {
+    const emojis = ['🌴', '🌺', '☕', '🍜', '🏖', '✈️', '🌙', '⭐', '🐚', '🥥', '🌸', '🦋'];
+    const floatersEl = document.getElementById('floaters');
+    for (let i = 0; i < 15; i++) {
+      const f = document.createElement('div');
+      f.className = 'floater';
+      f.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      f.style.left = Math.random() * 100 + '%';
+      f.style.top = Math.random() * 100 + '%';
+      f.style.setProperty('--dur', (6 + Math.random() * 8) + 's');
+      f.style.animationDelay = Math.random() * 6 + 's';
+      f.style.fontSize = (1.2 + Math.random() * 1.5) + 'em';
+      floatersEl.appendChild(f);
+    }
+  })();
+
+  // ====== 阅读进度条 ======
+  window.addEventListener('scroll', function() {
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progress = (scrollTop / scrollHeight) * 100;
+    document.getElementById('progressBar').style.width = progress + '%';
+
+    // 回顶按钮
+    const toTop = document.getElementById('toTop');
+    if (scrollTop > 400) {
+      toTop.classList.add('show');
+    } else {
+      toTop.classList.remove('show');
+    }
+  });
+
+  // ====== 滚动动画（Intersection Observer）======
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.section-title, .day-card').forEach(el => {
+    observer.observe(el);
+  });
+
+  // ====== 卡片入场动画 ======
+  const cardObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }, index * 80);
+        cardObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.05 });
+
+  document.querySelectorAll('.quick-card, .info-card, .holiday-card, .pay-card, .emergency-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+    cardObserver.observe(el);
+  });
+
+  // ====== TODO 勾选 ======
+  document.querySelectorAll('.todo-list li').forEach(li => {
+    li.addEventListener('click', function() {
+      this.classList.toggle('done');
+      // 添加小动画
+      this.style.transform = 'scale(0.97)';
+      setTimeout(() => { this.style.transform = ''; }, 150);
+    });
+  });
+
+  // ====== 折叠面板 ======
+  function toggleCollapse(header) {
+    header.classList.toggle('open');
+    const body = header.nextElementSibling;
+    body.classList.toggle('open');
+  }
+
+  // ====== 导航滚动 ======
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      const navHeight = document.getElementById('navBar').offsetHeight;
+      const top = el.getBoundingClientRect().top + window.pageYOffset - navHeight - 20;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  }
+
+  // ====== 导航高亮 ======
+  const sections = document.querySelectorAll('section[id]');
+  const navBtns = document.querySelectorAll('.nav-btn');
+  window.addEventListener('scroll', function() {
+    let current = '';
+    const navHeight = document.getElementById('navBar').offsetHeight;
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - navHeight - 60;
+      if (window.pageYOffset >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+    navBtns.forEach(btn => {
+      btn.classList.remove('active');
+      const onclick = btn.getAttribute('onclick');
+      if (onclick && onclick.includes("'" + current + "'")) {
+        btn.classList.add('active');
+      }
+    });
+  });
+
+  // ====== 鼠标跟随光效 ======
+  document.addEventListener('mousemove', function(e) {
+    const x = e.clientX / window.innerWidth;
+    const y = e.clientY / window.innerHeight;
+    document.body.style.background = `
+      radial-gradient(ellipse at ${x * 100}% ${y * 100}%, rgba(59,130,246,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at ${100 - x * 100}% ${100 - y * 100}%, rgba(167,139,250,0.05) 0%, transparent 50%),
+      var(--deep-blue)
+    `;
+  });
+</script>
+
+</body>
+</html>
